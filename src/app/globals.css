@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base colors - exact match from target site */
+  --bg-main: #050508;
+  --background: #050508;
+  --foreground: #ffffff;
+
+  /* Text colors */
+  --text-main: #fff;
+  --text-muted: #fff6; /* rgba(255, 255, 255, 0.6) */
+
+  /* Accent colors */
+  --accent-primary: #c5a059; /* Gold */
+  --accent-primary-rgb: 197, 160, 89;
+
+  /* UI elements */
+  --nav-bg: #0009; /* rgba(0, 0, 0, 0.6) */
+  --ui-divider: #ffffff0d; /* rgba(255, 255, 255, 0.05) */
+  --glass-border: #ffffff14; /* rgba(255, 255, 255, 0.08) */
+
+  /* Additional accent colors (OKLCH from site) */
+  --accent-blue: oklch(0.623 0.214 259.815);
+  --accent-orange: oklch(0.769 0.188 70.08);
+  --accent-green: oklch(0.696 0.17 162.48);
+  --accent-purple: oklch(0.627 0.265 303.9);
+  --accent-red: oklch(0.645 0.246 16.439);
+  --accent-cyan: oklch(0.715 0.143 215.221);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit), var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Utility classes matching target site */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.gpu-accel {
+  transform: translateZ(0);
+  will-change: transform;
 }
